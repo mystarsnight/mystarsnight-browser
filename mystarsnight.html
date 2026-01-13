@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MyStarsNight Browser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0f172a;
+  font-family: system-ui, sans-serif;
+}
+#top {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: #020617;
+}
+#top input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+#top button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+iframe {
+  width: 100%;
+  height: calc(100% - 44px);
+  border: none;
+  background: white;
+}
+</style>
+</head>
+<body>
+
+<div id="top">
+  <input id="url" placeholder="example.com" />
+  <button onclick="go()">Go</button>
+</div>
+
+<iframe id="view"></iframe>
+
+<script>
+function go() {
+  let u = document.getElementById("url").value.trim();
+  if (!u) return;
+  if (!u.startsWith("http")) u = "https://" + u;
+  document.getElementById("view").src = u;
+}
+</script>
+
+</body>
+</html>
